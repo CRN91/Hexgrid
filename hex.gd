@@ -61,3 +61,13 @@ func cube_spiral(center, radius):
 	for k in range(1,radius):
 		results = results + cube_ring(center, k)
 	return results
+
+# Returns all axial coordinates within specific radius of center (excluding center itself).
+# Uses cube_ring to build outward ring by ring so results are ordered nearest → furthest.
+func axial_radius(center_axial, radius: int) -> Array:
+	var cube_center = axial_to_cube(center_axial)
+	var results = []
+	for r in range(1, radius + 1):
+		for cube_hex in cube_ring(cube_center, r):
+			results.append(Vector2i(cube_hex.x, cube_hex.y))
+	return results
