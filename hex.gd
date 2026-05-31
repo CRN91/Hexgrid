@@ -25,6 +25,11 @@ func cube_distance(a, b):
 	var vec = a - b
 	return max(abs(vec.x), abs(vec.y), abs(vec.z)) 
 
+# Returns the distance between two axial coordinates
+func axial_distance(a, b):
+	var vec = a - b
+	return (abs(vec.x) + abs(vec.x + vec.y) + abs(vec.y)) / 2
+
 # Returns the neighbouring hex in a given direction
 func cube_neighbour(cube, direction):
 	return cube + cube_direction_vectors[direction]
