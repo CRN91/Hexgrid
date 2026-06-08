@@ -58,7 +58,7 @@ func cube_ring(center, radius):
 # Returns a list of cube coordinates that make up a spiral hexagons
 func cube_spiral(center, radius):
 	var results = [center]
-	for k in range(1,radius):
+	for k in range(1,radius+1):
 		results = results + cube_ring(center, k)
 	return results
 
