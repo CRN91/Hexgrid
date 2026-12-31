@@ -1,9 +1,25 @@
+# Precomputed constants for hex geometry conversions
+const SQRT_3 = 1.7320508075688772
+const SQRT_3_OVER_2 = SQRT_3 / 2.0
+const SQRT_3_OVER_3 = SQRT_3 / 3.0
+const THREE_OVER_2 = 3.0 / 2.0
+const TWO_OVER_3 = 2.0 / 3.0
+const NEG_ONE_OVER_3 = -1.0 / 3.0
+
 # The 6 direction vectors for cube coordinates
 var cube_direction_vectors = [
 #   E                    NE                   NW                                    
 	Vector3i(+1, 0, -1), Vector3i(+1, -1, 0), Vector3i(0, -1, +1), 
 #   W                    SW                   SE
 	Vector3i(-1, 0, +1), Vector3i(-1, +1, 0), Vector3i(0, +1, -1), 
+]
+
+# The 6 direction vectors for axial coordinates
+var axial_direction_vectors = [
+#   E                 NE                NW
+	Vector2i(+1, 0),  Vector2i(+1, -1), Vector2i(0, -1),
+#   W                 SW                SE
+	Vector2i(-1, 0),  Vector2i(-1, +1), Vector2i(0, +1),
 ]
 
 func axial_to_cube(ax):
@@ -34,13 +50,15 @@ func axial_distance(a, b):
 func cube_neighbour(cube, direction):
 	return cube + cube_direction_vectors[direction]
 
+# Returns the neighbouring axial hex in a given direction
+func axial_neighbour(axial, direction):
+	return axial + axial_direction_vectors[direction]
+
 # Returns all axial neighbours of a given axial hex
 func axial_neighbours(axial):
-	var cube = axial_to_cube(axial)
 	var neighbours = []
-	for i in range(6):
-		var cube_n = cube_neighbour(cube, i)
-		neighbours.append(Vector2i(cube_n.x, cube_n.y))
+	for direction in axial_direction_vectors:
+		neighbours.append(axial + direction)
 	return neighbours
 
 # Returns a list of cube coordinates that make up a ring of hexagons
